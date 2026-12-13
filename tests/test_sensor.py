@@ -309,7 +309,7 @@ async def test_sensor_device_info(hass, mock_device):
     assert device_info["name"] == "Fluffy"
     assert device_info["manufacturer"] == "PetTracer"
     assert device_info["model"] == "GPS Collar"
-    assert device_info["sw_version"] == 656393
+    assert device_info["sw_version"] == "656393"
 
 
 async def test_sensor_device_info_reflects_pet_rename(hass, mock_device):
