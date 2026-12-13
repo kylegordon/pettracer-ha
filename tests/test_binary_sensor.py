@@ -110,6 +110,7 @@ async def test_at_home_binary_sensor_device_info(hass, mock_device):
     assert device_info["name"] == "Fluffy"
     assert device_info["manufacturer"] == "PetTracer"
     assert device_info["model"] == "GPS Collar"
+    assert device_info["sw_version"] == "656393"
 
 
 async def test_at_home_binary_sensor_device_info_reflects_pet_rename(hass, mock_device):
@@ -183,6 +184,7 @@ async def test_charging_binary_sensor_device_info(hass, mock_device):
     assert device_info["name"] == "Fluffy"
     assert device_info["manufacturer"] == "PetTracer"
     assert device_info["model"] == "GPS Collar"
+    assert device_info["sw_version"] == "656393"
 
 
 async def test_binary_sensor_availability(hass, mock_device, real_coordinator):

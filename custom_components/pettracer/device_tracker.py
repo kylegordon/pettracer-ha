@@ -63,7 +63,7 @@ class PetTracerDeviceTracker(CoordinatorEntity, TrackerEntity):
             "name": device_name,
             "manufacturer": "PetTracer",
             "model": "GPS Collar",
-            "sw_version": device.sw if device.sw else None,
+            "sw_version": str(device.sw) if device.sw else None,
         }
 
     @property

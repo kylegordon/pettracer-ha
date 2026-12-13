@@ -59,7 +59,7 @@ class PetTracerAtHomeBinarySensor(CoordinatorEntity, BinarySensorEntity):
             "name": device_name,
             "manufacturer": "PetTracer",
             "model": "GPS Collar",
-            "sw_version": device.sw if device.sw else None,
+            "sw_version": str(device.sw) if device.sw else None,
         }
 
     def _get_device_data(self):
@@ -110,7 +110,7 @@ class PetTracerChargingBinarySensor(CoordinatorEntity, BinarySensorEntity):
             "name": device_name,
             "manufacturer": "PetTracer",
             "model": "GPS Collar",
-            "sw_version": device.sw if device.sw else None,
+            "sw_version": str(device.sw) if device.sw else None,
         }
 
     def _get_device_data(self):

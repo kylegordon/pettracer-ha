@@ -184,7 +184,7 @@ async def test_device_tracker_device_info(hass, mock_device):
     assert device_info["name"] == "Fluffy"
     assert device_info["manufacturer"] == "PetTracer"
     assert device_info["model"] == "GPS Collar"
-    assert device_info["sw_version"] == 656393
+    assert device_info["sw_version"] == "656393"
 
 
 async def test_device_tracker_multiple_devices(hass, mock_device, mock_device_no_position):
