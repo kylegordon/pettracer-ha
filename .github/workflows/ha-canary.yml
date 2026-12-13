@@ -1,0 +1,69 @@
+name: HA canary
+
+# Daily run against the newest Home Assistant release, beta and dev, so a
+# breaking core change shows up before the production upgrade. The main Test
+# workflow stays on the pinned version in requirements-test.txt.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/ha-canary.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: HA ${{ matrix.channel }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [release, beta, dev]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install Home Assistant ${{ matrix.channel }}
+        shell: bash
+        env:
+          CHANNEL: ${{ matrix.channel }}
+        run: |
+          python -m pip install --upgrade pip packaging
+          manifest_reqs=$(jq -r '.requirements[]' custom_components/pettracer/manifest.json)
+          if [ "$CHANNEL" = dev ]; then
+            curl -fsSL https://github.com/home-assistant/core/archive/refs/heads/dev.tar.gz | tar -xz -C "$RUNNER_TEMP"
+            pip install "$RUNNER_TEMP/core-dev" "$RUNNER_TEMP/core-dev/packages/pytest-homeassistant" $manifest_reqs
+          else
+            # Pin the exact newest version from PyPI (betas included for the
+            # beta channel), so pip fails rather than falling back to an older
+            # release when HA needs a newer Python. Between beta cycles the
+            # newest version is the current release.
+            want=$(curl -fsS https://pypi.org/pypi/pytest-homeassistant/json | python -c '
+          import json, os, sys
+          from packaging.version import Version
+          versions = [Version(v) for v, files in json.load(sys.stdin)["releases"].items() if any(not f["yanked"] for f in files)]
+          if os.environ["CHANNEL"] == "release":
+              versions = [v for v in versions if not v.is_prerelease]
+          print(max(versions))')
+            pip install "pytest-homeassistant==$want" $manifest_reqs
+          fi
+          pip check
+          have=$(python -c 'from homeassistant.const import __version__; print(__version__)')
+          echo "Home Assistant $have ($CHANNEL)" >> "$GITHUB_STEP_SUMMARY"
+          case "$CHANNEL" in
+            dev) [[ "$have" == *.dev* ]] ;;
+            *) [ "$have" = "$want" ] ;;
+          esac || { echo "::error::expected HA ${want:-dev}, got $have"; exit 1; }
+
+      - name: Run tests
+        run: pytest -v
