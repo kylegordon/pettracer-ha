@@ -4,7 +4,7 @@ from unittest.mock import MagicMock, patch
 from homeassistant.components.device_tracker import SourceType
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from pettracer.types import Device
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.pettracer.const import DOMAIN
 

@@ -34,6 +34,7 @@ pettracer-ha/
 │   └── test_sensor.py
 ├── .github/workflows/              # CI/CD automation
 │   ├── test.yml                    # Main test pipeline (runs on PR/push)
+│   ├── ha-canary.yml               # Daily tests against newest HA release, beta and dev
 │   └── release.yml                 # Release PR on every merge; publishes when the release PR merges
 ├── pyproject.toml                  # Pytest & coverage configuration
 ├── requirements-test.txt           # Test dependencies
@@ -53,7 +54,7 @@ pettracer-ha/
 pip install -r requirements-test.txt $(jq -r '.requirements[]' custom_components/pettracer/manifest.json)
 ```
 
-**Important:** The `pytest-homeassistant-custom-component` package automatically installs Home Assistant. Do NOT install homeassistant separately unless already done.
+**Important:** The `pytest-homeassistant` package automatically installs Home Assistant. Do NOT install homeassistant separately unless already done.
 
 ### Testing
 
@@ -111,7 +112,7 @@ python -c "import json; json.load(open('hacs.json'))"
 
 ## CI/CD Pipeline
 
-The repository uses GitHub Actions with **3 workflows** that run on every push/PR:
+The repository's main GitHub Actions workflows:
 
 ### test.yml (Main Validation Pipeline)
 
@@ -135,6 +136,14 @@ The repository uses GitHub Actions with **3 workflows** that run on every push/P
 3. **validate** - JSON validation (BLOCKING)
    - Validates manifest.json, strings.json, translations, hacs.json
    - **This job MUST pass**
+
+### ha-canary.yml (Daily HA canary)
+
+**Triggers:** Daily schedule, manual dispatch, and PRs that change the workflow
+
+- Runs the tests against the newest Home Assistant release, beta and dev, separately from the pinned version test.yml uses
+- A failure means a newer HA breaks the integration or its tests (dev failures can also be churn on HA's dev branch)
+- `tests/test_full_setup.py` is the test that reaches HA's entity and device registries; never patch platform forwarding there
 
 ### release.yml (Release automation)
 
@@ -191,12 +200,12 @@ The repository uses GitHub Actions with **3 workflows** that run on every push/P
 - `mock_device` - real `pettracer.types.Device` built with `Device.from_dict()` from a realistic payload
 - `mock_device_no_position` - same, with `lastPos` set to None
 - `device_payload` - the payload builder, for tests that need a variant device
-- All tests use pytest-homeassistant-custom-component fixtures
+- All tests use pytest-homeassistant fixtures
 
 **Test patterns:**
 - Use `@pytest.mark.asyncio` for async tests (auto-enabled via pyproject.toml)
 - Mock the PetTracerClient from pettracer library
-- Use HomeAssistant test fixtures from pytest-homeassistant-custom-component
+- Use HomeAssistant test fixtures from pytest-homeassistant
 - Coverage requirement: 90% minimum
 
 ## Key Architecture Details
@@ -238,7 +247,7 @@ The repository uses GitHub Actions with **3 workflows** that run on every push/P
 **Solution:** Install the pinned client: `pip install $(jq -r '.requirements[]' custom_components/pettracer/manifest.json)`
 
 ### Tests fail with Home Assistant import errors
-**Solution:** Run `pip install -r requirements-test.txt` (includes pytest-homeassistant-custom-component which installs Home Assistant)
+**Solution:** Run `pip install -r requirements-test.txt` (includes pytest-homeassistant which installs Home Assistant)
 
 ### Coverage drops below 90%
 **Solution:** Add tests for new code or remove untested code paths

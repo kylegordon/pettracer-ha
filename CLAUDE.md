@@ -64,6 +64,8 @@ This is a Home Assistant custom component that bridges the PetTracer GPS collar 
 
 - **Tests** (`pytest` job): must pass; enforces ≥90% branch coverage (`--cov-branch`, then `coverage report --fail-under=90`).
 - **Validate** job: blocks on invalid JSON in `manifest.json`, `strings.json`, `translations/en.json`, `hacs.json`.
+- **HA canary** (`ha-canary.yml`): runs the tests daily against the newest Home Assistant release, beta and dev, so a breaking core change shows up before the production upgrade. A failure there means a newer HA breaks the integration or its tests (dev failures can also be churn on HA's dev branch); the main Test workflow stays on the pinned `pytest-homeassistant` version.
+- `tests/test_full_setup.py` sets up the entry without patching platform forwarding, so entities reach HA's entity and device registries. Keep it that way: it is the test that catches new registry validation (e.g. HA 2026.12 rejecting a non-string `sw_version`).
 - **Lint** job: blocking. Runs `ruff check` and `ruff format --check` on `custom_components/pettracer/` with the ruff version pinned in `requirements-test.txt` (also in the dev image). Tests are not linted.
 - Every push to `master` updates the `release/next` PR, which bumps the version. Merging that PR (commit message `chore: release v…`) publishes the GitHub release and HACS ZIP. Don't bump the version by hand.
 - Release notes are grouped by PR label (`.github/release.yml`): `enhancement` = Features, `bug` = Fixes, `chore`/`dependencies` = Chores. Label every PR you open.

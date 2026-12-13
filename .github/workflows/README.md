@@ -25,6 +25,9 @@ Runs on every push and pull request to master, main, or dev branches.
    - Validates translations
    - Checks HACS compatibility
 
+### `ha-canary.yml` - Home Assistant canary
+Runs daily (and on PRs that change it) against the newest Home Assistant release, beta and dev, so a breaking core change shows up before the production upgrade. Each job pins the exact newest `pytest-homeassistant` version and fails if a different HA ends up installed. The Test pipeline stays on the version pinned in `requirements-test.txt`.
+
 ### `release.yml` - Automated Release Management
 
 Runs on every push to `master`. Every merged PR is automatically included in the next release — no special PR title format required.

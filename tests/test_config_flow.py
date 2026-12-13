@@ -100,7 +100,7 @@ async def test_form_unknown_exception(hass, mock_setup_entry):
 
 async def test_form_duplicate_entry(hass, mock_setup_entry):
     """Test we handle duplicate entries."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
     
     # Create an existing entry using MockConfigEntry which properly handles async methods
     existing_entry = MockConfigEntry(
@@ -162,7 +162,7 @@ async def test_form_case_insensitive_username(hass, mock_setup_entry):
 
 async def test_reauth_flow(hass, mock_setup_entry):
     """Test reauth flow shows the confirm form."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -182,7 +182,7 @@ async def test_reauth_flow(hass, mock_setup_entry):
 
 async def test_reauth_flow_success(hass, mock_setup_entry):
     """Test successful reauth flow."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -214,7 +214,7 @@ async def test_reauth_flow_success(hass, mock_setup_entry):
 
 async def test_reauth_flow_unknown_exception(hass, mock_setup_entry):
     """Test reauth flow with unexpected exception."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -246,7 +246,7 @@ async def test_reauth_flow_unknown_exception(hass, mock_setup_entry):
 
 async def test_reauth_flow_invalid_auth(hass, mock_setup_entry, pettracer_error):
     """Test reauth flow with invalid credentials."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -321,7 +321,7 @@ async def test_form_cannot_connect_without_http_cause(hass, mock_setup_entry):
 
 async def test_reauth_flow_cannot_connect(hass, mock_setup_entry, pettracer_error):
     """A network error during reauth is cannot_connect."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -371,7 +371,7 @@ async def test_form_timeout_cannot_connect(hass, mock_setup_entry):
 
 async def test_reauth_flow_timeout_cannot_connect(hass, mock_setup_entry):
     """A login timeout during reauth is cannot_connect."""
-    from pytest_homeassistant_custom_component.common import MockConfigEntry
+    from pytest_homeassistant.common import MockConfigEntry
 
     entry = MockConfigEntry(
         domain=DOMAIN,

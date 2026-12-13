@@ -7,15 +7,6 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from pettracer import PetTracerClient, PetTracerError
 from pettracer.types import Device
 
-# This fixture enables loading custom integrations in pytest tests
-pytest_plugins = "pytest_homeassistant_custom_component"
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations for all tests."""
-    yield
-
 
 @pytest.fixture
 def mock_setup_entry() -> AsyncMock:
