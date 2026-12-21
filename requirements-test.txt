@@ -3,4 +3,4 @@
 # Dependabot PR.
 pytest-homeassistant==2026.12.2
 pytest-cov>=7.1.0
-ruff==0.17.7
+ruff==0.17.8
