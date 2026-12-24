@@ -40,9 +40,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip packaging
           manifest_reqs=$(jq -r '.requirements[]' custom_components/pettracer/manifest.json)
+          # The bluetooth extra: see requirements-test.txt.
           if [ "$CHANNEL" = dev ]; then
             curl -fsSL https://github.com/home-assistant/core/archive/refs/heads/dev.tar.gz | tar -xz -C "$RUNNER_TEMP"
-            pip install "$RUNNER_TEMP/core-dev" "$RUNNER_TEMP/core-dev/packages/pytest-homeassistant" $manifest_reqs
+            pip install "$RUNNER_TEMP/core-dev" "$RUNNER_TEMP/core-dev/packages/pytest-homeassistant[bluetooth]" $manifest_reqs
           else
             # Pin the exact newest version from PyPI (betas included for the
             # beta channel), so pip fails rather than falling back to an older
@@ -55,7 +56,7 @@ jobs:
           if os.environ["CHANNEL"] == "release":
               versions = [v for v in versions if not v.is_prerelease]
           print(max(versions))')
-            pip install "pytest-homeassistant==$want" $manifest_reqs
+            pip install "pytest-homeassistant[bluetooth]==$want" $manifest_reqs
           fi
           pip check
           have=$(python -c 'from homeassistant.const import __version__; print(__version__)')
