@@ -1,6 +1,8 @@
 # Test requirements for PetTracer Home Assistant integration
 # Pinned exactly so the tested Home Assistant version only changes via a
 # Dependabot PR.
-pytest-homeassistant==2026.12.2
+# The bluetooth extra pins habluetooth to the version this HA release uses.
+# pytest-homeassistant patches it in every test, and a newer one breaks setup.
+pytest-homeassistant[bluetooth]==2026.12.2
 pytest-cov>=7.1.0
 ruff==0.17.8
